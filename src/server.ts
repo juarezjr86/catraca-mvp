@@ -3,8 +3,9 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import { runMigrations } from './db.js';
 import { runSeed } from './seed.js';
-import { attachUser, requireOrganizer } from './auth.js';
+import { attachUser } from './auth.js';
 import { authRouter } from './routes/auth.js';
+import { organizerRouter } from './routes/organizer.js';
 
 export function createApp() {
   const app = express();
@@ -21,10 +22,7 @@ export function createApp() {
   });
 
   app.use(authRouter);
-
-  app.get('/organizer', requireOrganizer, (_req, res) => {
-    res.send('Área do Organizador');
-  });
+  app.use(organizerRouter);
 
   app.get('/', (_req, res) => {
     res.send('Catraca Vitrine');

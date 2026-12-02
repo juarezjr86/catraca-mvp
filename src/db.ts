@@ -14,5 +14,17 @@ export async function runMigrations(): Promise<void> {
       role TEXT NOT NULL CHECK (role IN ('organizer', 'participant')),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    CREATE TABLE IF NOT EXISTS events (
+      id TEXT PRIMARY KEY,
+      organizer_id TEXT NOT NULL REFERENCES users(id),
+      name TEXT NOT NULL,
+      starts_at TIMESTAMPTZ NOT NULL,
+      location TEXT NOT NULL,
+      capacity INT NOT NULL CHECK (capacity >= 1),
+      price_cents INT NOT NULL CHECK (price_cents > 0),
+      status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'cancelled')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
   `);
 }

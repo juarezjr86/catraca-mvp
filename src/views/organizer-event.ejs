@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<p><a href="/organizer">&larr; Voltar para meus eventos</a></p>
+<h1><%= event.name %></h1>
+<p>ID: <code><%= event.id %></code> | Status: <strong><%= event.status %></strong></p>
+<p>Início: <%= new Date(event.starts_at).toLocaleString('pt-BR') %> | Local: <%= event.location %></p>
+<p>Lotação: <%= event.capacity %> | Preço: R$ <%= (event.price_cents / 100).toFixed(2) %></p>
+
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+<% if (success) { %><div class="success"><%= success %></div><% } %>
+
+<% if (event.status === 'draft') { %>
+  <form method="POST" action="/organizer/events/<%= event.id %>/publish" style="margin-bottom: 1rem;">
+    <button type="submit">Publicar evento</button>
+  </form>
+<% } %>
+
+<% if (event.status !== 'cancelled') { %>
+  <div class="card">
+    <h2>Editar evento</h2>
+    <form method="POST" action="/organizer/events/<%= event.id %>/edit">
+      <label>Nome <input type="text" name="name" value="<%= event.name %>" required></label>
+      <label>Data e hora de início <input type="datetime-local" name="startsAt" value="<%= new Date(event.starts_at.getTime() - event.starts_at.getTimezoneOffset() * 60000).toISOString().slice(0, 16) %>" required></label>
+      <label>Local <input type="text" name="location" value="<%= event.location %>" required></label>
+      <label>Lotação <input type="number" name="capacity" min="1" step="1" value="<%= event.capacity %>" required></label>
+      <label>Preço (R$) <input type="number" name="price" min="0.01" step="0.01" value="<%= (event.price_cents / 100).toFixed(2) %>" required></label>
+      <button type="submit">Salvar alterações</button>
+    </form>
+  </div>
+<% } else { %>
+  <div class="error">Evento cancelado — edição e publicação bloqueadas.</div>
+<% } %>
+</body>
+</html>

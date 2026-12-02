@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>Área do Organizador</h1>
+
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<div class="card">
+  <h2>Criar novo evento</h2>
+  <form method="POST" action="/organizer/events">
+    <label>Nome <input type="text" name="name" required></label>
+    <label>Data e hora de início <input type="datetime-local" name="startsAt" required></label>
+    <label>Local <input type="text" name="location" required></label>
+    <label>Lotação <input type="number" name="capacity" min="1" step="1" required></label>
+    <label>Preço (R$) <input type="number" name="price" min="0.01" step="0.01" required></label>
+    <button type="submit">Criar evento (rascunho)</button>
+  </form>
+</div>
+
+<h2>Meus Eventos</h2>
+<% if (events.length === 0) { %>
+  <p>Nenhum evento criado ainda.</p>
+<% } else { %>
+  <% events.forEach(ev => { %>
+    <div class="card">
+      <h3><a href="/organizer/events/<%= ev.id %>"><%= ev.name %></a></h3>
+      <p>ID: <code><%= ev.id %></code> | Status: <strong><%= ev.status %></strong> | Lotação: <%= ev.capacity %> | Preço: R$ <%= (ev.price_cents / 100).toFixed(2) %></p>
+    </div>
+  <% }) %>
+<% } %>
+</body>
+</html>
