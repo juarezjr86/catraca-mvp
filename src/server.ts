@@ -7,6 +7,7 @@ import { attachUser } from './auth.js';
 import { authRouter } from './routes/auth.js';
 import { organizerRouter } from './routes/organizer.js';
 import { storefrontRouter } from './routes/storefront.js';
+import { partnerRouter } from './routes/partner.js';
 
 export function createApp() {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp() {
   app.use(authRouter);
   app.use(organizerRouter);
   app.use(storefrontRouter);
+  app.use('/api/partner', partnerRouter);
 
   return app;
 }
