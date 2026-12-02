@@ -13,13 +13,13 @@
     },
     "F03-storefront-purchase": {
       "wave": 3,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F03-storefront-purchase/evaluations/eval-01.md"
     },
     "F04-partner-api": {
       "wave": 3,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F04-partner-api/evaluations/eval-01.md"
     },
     "F05-checkin-panel": {
       "wave": 4,
