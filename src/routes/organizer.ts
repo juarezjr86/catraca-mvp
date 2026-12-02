@@ -6,7 +6,9 @@ import {
   getOrganizerEvent,
   updateEvent,
   publishEvent,
+  cancelEvent,
 } from '../services/events.js';
+import { getEventPanel, performCheckin } from '../services/checkin.js';
 
 export const organizerRouter = Router();
 organizerRouter.use('/organizer', requireOrganizer);
@@ -43,12 +45,41 @@ organizerRouter.post('/organizer/events', async (req, res) => {
 });
 
 organizerRouter.get('/organizer/events/:id', async (req, res) => {
-  const event = await getOrganizerEvent(req.params.id, req.user!.id);
+  const event = await getOrganizerEvent(String(req.params.id), req.user!.id);
   if (!event) {
     res.status(403).send('Evento não encontrado ou acesso negado.');
     return;
   }
-  res.render('organizer-event', { event, error: null, success: null });
+  const panel = await getEventPanel(event.id, event.capacity, event.status);
+  const checkinMessage = typeof req.query.checkin === 'string' ? req.query.checkin : null;
+  res.render('organizer-event', { event, panel, checkinMessage, error: null, success: null });
+});
+
+organizerRouter.post('/organizer/events/:id/checkin', async (req, res) => {
+  const eventId = String(req.params.id);
+  try {
+    const message = await performCheckin(eventId, req.user!.id, String(req.body.code ?? ''));
+    res.redirect(`/organizer/events/${eventId}?checkin=${encodeURIComponent(message)}`);
+  } catch (err: unknown) {
+    res.status(403).send(err instanceof Error ? err.message : 'Acesso negado.');
+  }
+});
+
+organizerRouter.post('/organizer/events/:id/cancel', async (req, res) => {
+  const eventId = String(req.params.id);
+  try {
+    await cancelEvent(eventId, req.user!.id);
+    res.redirect(`/organizer/events/${eventId}`);
+  } catch (err: unknown) {
+    const event = await getOrganizerEvent(eventId, req.user!.id);
+    if (!event) {
+      res.status(403).send('Evento não encontrado ou acesso negado.');
+      return;
+    }
+    const panel = await getEventPanel(event.id, event.capacity, event.status);
+    const message = err instanceof Error ? err.message : 'Erro ao cancelar evento.';
+    res.status(422).render('organizer-event', { event, panel, checkinMessage: null, error: message, success: null });
+  }
 });
 
 organizerRouter.post('/organizer/events/:id/edit', async (req, res) => {
@@ -69,8 +100,9 @@ organizerRouter.post('/organizer/events/:id/edit', async (req, res) => {
       res.status(403).send('Evento não encontrado ou acesso negado.');
       return;
     }
+    const panel = await getEventPanel(event.id, event.capacity, event.status);
     const message = err instanceof Error ? err.message : 'Erro ao editar evento.';
-    res.status(422).render('organizer-event', { event, error: message, success: null });
+    res.status(422).render('organizer-event', { event, panel, checkinMessage: null, error: message, success: null });
   }
 });
 
@@ -84,7 +116,8 @@ organizerRouter.post('/organizer/events/:id/publish', async (req, res) => {
       res.status(403).send('Evento não encontrado ou acesso negado.');
       return;
     }
+    const panel = await getEventPanel(event.id, event.capacity, event.status);
     const message = err instanceof Error ? err.message : 'Erro ao publicar evento.';
-    res.status(422).render('organizer-event', { event, error: message, success: null });
+    res.status(422).render('organizer-event', { event, panel, checkinMessage: null, error: message, success: null });
   }
 });

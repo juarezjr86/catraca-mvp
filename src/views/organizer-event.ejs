@@ -8,9 +8,40 @@
 <% if (error) { %><div class="error"><%= error %></div><% } %>
 <% if (success) { %><div class="success"><%= success %></div><% } %>
 
+<div class="card">
+  <h2>Painel do Evento</h2>
+  <ul>
+    <li>Confirmados: <strong><%= panel.confirmed %></strong></li>
+    <li>Pendentes: <strong><%= panel.pending %></strong></li>
+    <li>Check-ins: <strong><%= panel.checkIns %></strong></li>
+    <li>Vagas disponíveis: <strong><%= panel.availableSeats %></strong></li>
+    <li>Receita: <strong>R$ <%= (panel.revenueCents / 100).toFixed(2).replace('.', ',') %></strong></li>
+    <li>Estornados: <strong><%= panel.refunded %></strong></li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Check-in</h2>
+  <% if (checkinMessage) { %><div class="success"><%= checkinMessage %></div><% } %>
+  <% if (event.status === 'cancelled') { %>
+    <p class="error">Evento cancelado</p>
+  <% } else { %>
+    <form method="POST" action="/organizer/events/<%= event.id %>/checkin">
+      <label>Código do ingresso <input type="text" name="code" required></label>
+      <button type="submit">Validar entrada</button>
+    </form>
+  <% } %>
+</div>
+
 <% if (event.status === 'draft') { %>
   <form method="POST" action="/organizer/events/<%= event.id %>/publish" style="margin-bottom: 1rem;">
     <button type="submit">Publicar evento</button>
+  </form>
+<% } %>
+
+<% if (event.status === 'published') { %>
+  <form method="POST" action="/organizer/events/<%= event.id %>/cancel" style="margin-bottom: 1rem;">
+    <button type="submit" style="background:#dc2626;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;">Cancelar evento (irreversível)</button>
   </form>
 <% } %>
 

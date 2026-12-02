@@ -116,3 +116,40 @@ export async function publishEvent(eventId: string, organizerId: string): Promis
   );
   return res.rows[0];
 }
+
+export async function cancelEvent(eventId: string, organizerId: string): Promise<EventRecord> {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const evRes = await client.query<EventRecord>(
+      `SELECT * FROM events WHERE id = $1 AND organizer_id = $2 FOR UPDATE`,
+      [eventId, organizerId]
+    );
+    const event = evRes.rows[0];
+    if (!event) throw new Error('Evento não encontrado.');
+    if (event.status !== 'published') {
+      throw new Error('Apenas eventos publicados podem ser cancelados.');
+    }
+
+    const updated = await client.query<EventRecord>(
+      `UPDATE events SET status = 'cancelled' WHERE id = $1 RETURNING *`,
+      [eventId]
+    );
+    await client.query(
+      `UPDATE tickets SET status = 'refunded' WHERE event_id = $1 AND status = 'confirmed'`,
+      [eventId]
+    );
+    await client.query(
+      `UPDATE tickets SET status = 'cancelled' WHERE event_id = $1 AND status = 'pending'`,
+      [eventId]
+    );
+
+    await client.query('COMMIT');
+    return updated.rows[0];
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
