@@ -3,8 +3,8 @@
   "features": {
     "F01-auth-seed": {
       "wave": 1,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F01-auth-seed/evaluations/eval-01.md"
     },
     "F02-events-lifecycle": {
       "wave": 2,
