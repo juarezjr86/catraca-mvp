@@ -8,8 +8,8 @@
     },
     "F02-events-lifecycle": {
       "wave": 2,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F02-events-lifecycle/evaluations/eval-01.md"
     },
     "F03-storefront-purchase": {
       "wave": 3,
