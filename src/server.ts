@@ -6,6 +6,7 @@ import { runSeed } from './seed.js';
 import { attachUser } from './auth.js';
 import { authRouter } from './routes/auth.js';
 import { organizerRouter } from './routes/organizer.js';
+import { storefrontRouter } from './routes/storefront.js';
 
 export function createApp() {
   const app = express();
@@ -23,10 +24,7 @@ export function createApp() {
 
   app.use(authRouter);
   app.use(organizerRouter);
-
-  app.get('/', (_req, res) => {
-    res.send('Catraca Vitrine');
-  });
+  app.use(storefrontRouter);
 
   return app;
 }
