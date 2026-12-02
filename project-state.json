@@ -23,13 +23,13 @@
     },
     "F05-checkin-panel": {
       "wave": 4,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F05-checkin-panel/evaluations/eval-01.md"
     },
     "F06-event-cancellation": {
       "wave": 4,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "done",
+      "latestEvaluationReport": "docs/features/F06-event-cancellation/evaluations/eval-01.md"
     }
   }
 }
