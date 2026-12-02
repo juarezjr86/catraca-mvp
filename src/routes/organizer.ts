@@ -9,7 +9,7 @@ import {
 } from '../services/events.js';
 
 export const organizerRouter = Router();
-organizerRouter.use(requireOrganizer);
+organizerRouter.use('/organizer', requireOrganizer);
 
 function parsePriceCents(raw: unknown): number {
   const normalized = String(raw ?? '').replace(',', '.').trim();

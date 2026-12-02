@@ -47,7 +47,7 @@ storefrontRouter.post('/events/:id/buy', requireParticipant, async (req, res) =>
   const cardNumber = String(req.body.cardNumber ?? '').trim();
   try {
     await purchaseTicket({
-      eventId: req.params.id,
+      eventId: String(req.params.id),
       userId: req.user!.id,
       buyerEmail: req.user!.email,
       cardNumber,
