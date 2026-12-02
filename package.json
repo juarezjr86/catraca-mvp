@@ -1,0 +1,34 @@
+{
+  "name": "catraca-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catraca — MVP de venda de ingressos para eventos pequenos",
+  "scripts": {
+    "up": "docker compose up -d --build --wait",
+    "down": "docker compose down -v --remove-orphans",
+    "gates": "docker compose exec -T app npm run gates:internal",
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "gates:internal": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "project": "Catraca MVP",
+  "features": {
+    "F01-auth-seed": {
+      "wave": 1,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F02-events-lifecycle": {
+      "wave": 2,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F03-storefront-purchase": {
+      "wave": 3,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F04-partner-api": {
+      "wave": 3,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F05-checkin-panel": {
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F06-event-cancellation": {
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Catraca</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    nav a, nav form { display: inline-block; margin-left: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+    .success { color: #166534; background: #dcfce7; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+    label { display: block; margin-top: 0.75rem; font-weight: 600; }
+    input, button { padding: 0.5rem; margin-top: 0.25rem; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+<header>
+  <a href="/"><strong>Catraca</strong></a>
+  <nav>
+    <a href="/">Vitrine</a>
+    <% if (user && user.role === 'participant') { %>
+      <a href="/my-tickets">Meus ingressos</a>
+    <% } %>
+    <% if (user && user.role === 'organizer') { %>
+      <a href="/organizer">Área do Organizador</a>
+    <% } %>
+    <% if (user) { %>
+      <span>Olá, <%= user.name %></span>
+      <form action="/logout" method="POST" style="display:inline"><button type="submit">Sair</button></form>
+    <% } else { %>
+      <a href="/login">Entrar</a>
+      <a href="/register">Criar conta</a>
+    <% } %>
+  </nav>
+</header>
