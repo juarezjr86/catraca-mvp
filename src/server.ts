@@ -6,6 +6,7 @@ import { runSeed } from './seed.js';
 import { attachUser } from './auth.js';
 import { authRouter } from './routes/auth.js';
 import { organizerRouter } from './routes/organizer.js';
+import { partnerRouter } from './routes/partner.js';
 
 export function createApp() {
   const app = express();
@@ -23,6 +24,7 @@ export function createApp() {
 
   app.use(authRouter);
   app.use(organizerRouter);
+  app.use('/api/partner', partnerRouter);
 
   app.get('/', (_req, res) => {
     res.send('Catraca Vitrine');
