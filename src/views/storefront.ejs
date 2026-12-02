@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<h1>Vitrine de Eventos</h1>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<% if (events.length === 0) { %>
+  <p>Nenhum evento disponível no momento.</p>
+<% } else { %>
+  <% events.forEach(ev => { %>
+    <div class="card">
+      <h2><%= ev.name %></h2>
+      <p>Início: <%= new Date(ev.starts_at).toLocaleString('pt-BR') %> | Local: <%= ev.location %></p>
+      <p>Preço: <strong>R$ <%= (ev.price_cents / 100).toFixed(2) %></strong> | Vagas disponíveis: <strong><%= ev.availableSeats %></strong></p>
+
+      <% if (ev.availableSeats <= 0) { %>
+        <p class="error">Ingressos esgotados</p>
+      <% } else if (user && user.role === 'participant') { %>
+        <form method="POST" action="/events/<%= ev.id %>/buy">
+          <label>Cartão (16 dígitos): <input type="text" name="cardNumber" pattern="\d{16}" maxlength="16" required placeholder="4000000000000001"></label>
+          <button type="submit">Comprar ingresso</button>
+        </form>
+      <% } else if (!user) { %>
+        <p><a href="/login">Entre como participante</a> para comprar.</p>
+      <% } %>
+    </div>
+  <% }) %>
+<% } %>
+</body>
+</html>

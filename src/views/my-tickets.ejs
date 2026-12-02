@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>Meus ingressos</h1>
+<% if (tickets.length === 0) { %>
+  <p>Você ainda não comprou ingressos.</p>
+<% } else { %>
+  <% tickets.forEach(t => { %>
+    <div class="card">
+      <h3><%= t.event_name %></h3>
+      <p>Status: <strong><%= t.statusLabel %></strong> | Código: <code><%= t.code %></code></p>
+    </div>
+  <% }) %>
+<% } %>
+</body>
+</html>
